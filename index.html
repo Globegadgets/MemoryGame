@@ -14,34 +14,23 @@
 </style>
 <div id="g">
 <div class="ad"><script>
-  atOptions = {
-    'key' : '7f36beee0f9df631c6d27b6f7fd7890f',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
+  atOptions = { 'key':'7f36beee0f9df631c6d27b6f7fd7890f', 'format':'iframe', 'height':50, 'width':320, 'params':{} };
 </script>
 <script data-cfasync="false" src="https://bicea.org/22/7f36beee0f9df631c6d27b6f7fd7890f"></script></div>
 <h2>Memory Match</h2>
 <p id="info"></p>
+<p style="font-size:12px;opacity:.7">Game free hai: kabhi kabhi button dabane par ad naye tab mein khulega.</p>
 <div id="cards"></div>
 <div><button id="again">Dobara khelein</button></div>
 <a class="sp" id="smart" target="_blank" rel="sponsored noopener" hidden>Sponsored offer (ad)</a>
 <p><a href="index.html">Snake khelein</a></p>
 <div class="ad big"><script>
-  atOptions = {
-    'key' : '8ac99ee26103ebc131eae75e9bdb7138',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
+  atOptions = { 'key':'8ac99ee26103ebc131eae75e9bdb7138', 'format':'iframe', 'height':250, 'width':300, 'params':{} };
 </script>
 <script data-cfasync="false" src="https://bicea.org/22/8ac99ee26103ebc131eae75e9bdb7138"></script></div>
 </div>
 <script>
-const SMART_LINK = ""; https://asiafilm.org/4/d4ac6a7387a97d44dde3315c8df805d4
+const SMART_LINK = "https://asiafilm.org/4/d4ac6a7387a97d44dde3315c8df805d4";
 const $ = id => document.getElementById(id);
 function sponsor(show){ if(SMART_LINK){ $("smart").href=SMART_LINK; $("smart").hidden=!show; } }
 let open,moves,done,lock,round=0;
@@ -57,5 +46,14 @@ function start(){const r=++round;open=[];moves=0;done=0;lock=false;sponsor(false
    if(done==16){$("info").textContent="Jeet gaye! Moves: "+moves;sponsor(true)}};
   $("cards").append(b)})}
 $("again").onclick=start;start();
+
+// Har 10 second baad, agle button press par pehle smart link, phir button ka kaam
+const GAP = 10000;
+let lastAd = Date.now();
+document.addEventListener("click", e => {
+  if (!e.target.closest("#g button") || Date.now() - lastAd < GAP) return;
+  lastAd = Date.now();
+  window.open(SMART_LINK, "_blank", "noopener");
+}, true);
 </script>
 <script data-cfasync="false" src="https://bicea.org/14/81417791e139a9b7a2631ee12fc82925"></script>
