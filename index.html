@@ -1,29 +1,43 @@
 <!DOCTYPE html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Memory Match</title>
+<title>Fruit Memory Match</title>
 <style>
-#g{max-width:420px;margin:auto;padding:10px;background:#14213d;color:#fff;font-family:system-ui,sans-serif;text-align:center;border-radius:12px}
+#g{max-width:420px;margin:auto;padding:12px;background:linear-gradient(160deg,#1b1145,#3a1c71,#0f3460);color:#fff;font-family:system-ui,sans-serif;text-align:center;border-radius:18px;position:relative;overflow:hidden}
+#g h2{margin:8px 0;font-size:28px;color:#ffd166;text-shadow:0 0 14px #ff8fab;animation:float 3s ease-in-out infinite}
 #g a{color:#ffd166}
-#g button,#g .sp{font:600 18px system-ui;padding:12px 18px;margin:4px;border:0;border-radius:8px;background:#ffd166;color:#14213d;cursor:pointer;display:inline-block;text-decoration:none}
 #g .ad{margin:12px auto;min-height:50px;overflow:hidden}
-#g .ad.big{min-height:250px;margin-top:40px}
-#g .sp{background:transparent;border:1px solid #8d99ae;color:#fff;font-size:14px}
-#g canvas{width:100%;background:#0b1328;border-radius:8px;touch-action:none}
-#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#g #cards button{height:70px;margin:0;font-size:28px}
+#g .big{min-height:250px;margin-top:40px}
+#stats{display:flex;gap:8px;margin:10px 0}
+#stats div{flex:1;background:#ffffff1a;border-radius:10px;padding:6px;font-size:12px}
+#stats b{display:block;font-size:20px}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;perspective:800px}
+#g .card{height:78px;border:0;padding:0;background:none;position:relative;transform-style:preserve-3d;transition:transform .45s;cursor:pointer;animation:deal .4s backwards}
+.card span{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:34px}
+.card .f{background:linear-gradient(135deg,#ff8fab,#ffd166);color:#3a1c71;font-weight:800;box-shadow:0 4px 0 #0005}
+.card .b{background:#fff;transform:rotateY(180deg)}
+#g .flip{transform:rotateY(180deg)}
+.match .b{background:#b9fbc0;animation:pop .5s}
+.miss .b{background:#ffc2c2}
+#msg{min-height:24px;font-weight:700}
+#again{font:700 18px system-ui;padding:12px 28px;margin:6px;border:0;border-radius:30px;background:linear-gradient(90deg,#ffd166,#ff8fab);color:#1b1145;cursor:pointer;animation:float 2s ease-in-out infinite}
+.bit{position:absolute;top:-30px;font-size:24px;pointer-events:none;animation:fall 2.5s linear forwards}
+@keyframes float{50%{transform:translateY(-4px)}}
+@keyframes deal{from{opacity:0;translate:0 30px;scale:.5}}
+@keyframes pop{50%{scale:1.15}}
+@keyframes fall{to{top:100%;rotate:360deg}}
 </style>
 <div id="g">
 <div class="ad"><script>
   atOptions = { 'key':'7f36beee0f9df631c6d27b6f7fd7890f', 'format':'iframe', 'height':50, 'width':320, 'params':{} };
 </script>
 <script data-cfasync="false" src="https://bicea.org/22/7f36beee0f9df631c6d27b6f7fd7890f"></script></div>
-<h2>Memory Match</h2>
-<p id="info"></p>
-<p style="font-size:12px;opacity:.7">Game free hai: kabhi kabhi button dabane par ad naye tab mein khulega.</p>
+<h2>🍓 Fruit Memory Match</h2>
+<div id="stats"><div>Moves<b id="moves">0</b></div><div>Time<b id="time">0s</b></div><div>Pairs<b id="pairs">0/8</b></div></div>
 <div id="cards"></div>
-<div><button id="again">Dobara khelein</button></div>
-<a class="sp" id="smart" target="_blank" rel="sponsored noopener" hidden>Sponsored offer (ad)</a>
-<p><a href="index.html">Snake khelein</a></p>
+<p id="msg"></p>
+<button id="again">🔄 Play Again</button>
+<p style="font-size:12px;opacity:.7">Free game: some button taps may open an ad in a new tab.</p>
+<p><a href="index.html">Play Snake</a></p>
 <div class="ad big"><script>
   atOptions = { 'key':'8ac99ee26103ebc131eae75e9bdb7138', 'format':'iframe', 'height':250, 'width':300, 'params':{} };
 </script>
@@ -32,28 +46,58 @@
 <script>
 const SMART_LINK = "https://asiafilm.org/4/d4ac6a7387a97d44dde3315c8df805d4";
 const $ = id => document.getElementById(id);
-function sponsor(show){ if(SMART_LINK){ $("smart").href=SMART_LINK; $("smart").hidden=!show; } }
-let open,moves,done,lock,round=0;
-function start(){const r=++round;open=[];moves=0;done=0;lock=false;sponsor(false);$("info").textContent="Jore milayein";
- const a="🍎🍌🍇🍉🍓🍒🥝🍍";const cards=[...a,...a];
- for(let i=cards.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cards[i],cards[j]]=[cards[j],cards[i]]}
- $("cards").innerHTML="";
- cards.forEach(v=>{const b=document.createElement("button");b.textContent="?";
-  b.onclick=()=>{if(lock||b.textContent!="?")return;b.textContent=v;open.push(b);
-   if(open.length<2)return;moves++;const[x,y]=open;open=[];
-   if(x.textContent==y.textContent){done+=2}else{lock=true;setTimeout(()=>{if(r!=round)return;x.textContent=y.textContent="?";lock=false},700)}
-   $("info").textContent="Moves: "+moves;
-   if(done==16){$("info").textContent="Jeet gaye! Moves: "+moves;sponsor(true)}};
-  $("cards").append(b)})}
-$("again").onclick=start;start();
+const openAd = () => window.open(SMART_LINK, "_blank", "noopener");
+let fruitAdShown = false, lastAgainAd = Date.now();
+let open, moves, pairs, secs, lock, timer, round = 0;
 
-// Har 10 second baad, agle button press par pehle smart link, phir button ka kaam
-const GAP = 10000;
-let lastAd = Date.now();
-document.addEventListener("click", e => {
-  if (!e.target.closest("#g button") || Date.now() - lastAd < GAP) return;
-  lastAd = Date.now();
-  window.open(SMART_LINK, "_blank", "noopener");
-}, true);
+function start(){
+  const r = ++round;
+  open = []; moves = pairs = secs = 0; lock = false;
+  clearInterval(timer); timer = null;
+  $("moves").textContent = 0; $("time").textContent = "0s"; $("pairs").textContent = "0/8";
+  $("msg").textContent = "Find all the matching fruits!";
+  const f = ["🍎","🍌","🍇","🍉","🍓","🍒","🥝","🍍"], deck = [...f, ...f];
+  for (let i = deck.length-1; i > 0; i--){ const j = Math.random()*(i+1)|0; [deck[i],deck[j]] = [deck[j],deck[i]]; }
+  $("cards").innerHTML = "";
+  deck.forEach((v,i) => {
+    const b = document.createElement("button");
+    b.className = "card"; b.style.animationDelay = i*40+"ms";
+    b.innerHTML = '<span class="f">?</span><span class="b">'+v+'</span>';
+    b.onclick = () => {
+      if (lock || b.classList.contains("flip")) return;
+      if (!fruitAdShown){ fruitAdShown = true; openAd(); }   // fruits: sirf aik baar
+      if (!timer) timer = setInterval(() => $("time").textContent = ++secs+"s", 1000);
+      b.style.animation = "none";
+      b.classList.add("flip"); open.push(b);
+      if (open.length < 2) return;
+      $("moves").textContent = ++moves;
+      const [x,y] = open; open = [];
+      if (x.textContent === y.textContent){
+        x.classList.add("match"); y.classList.add("match");
+        $("pairs").textContent = ++pairs+"/8"; $("msg").textContent = "Great match! ✨";
+        if (pairs === 8) win();
+      } else {
+        lock = true; x.classList.add("miss"); y.classList.add("miss"); $("msg").textContent = "Try again!";
+        setTimeout(() => { if (r !== round) return; x.classList.remove("flip","miss"); y.classList.remove("flip","miss"); lock = false; }, 800);
+      }
+    };
+    $("cards").append(b);
+  });
+}
+function win(){
+  clearInterval(timer);
+  $("msg").textContent = "🏆 You won! " + "⭐".repeat(moves<=12 ? 3 : moves<=18 ? 2 : 1);
+  for (let i = 0; i < 30; i++){
+    const s = document.createElement("i");
+    s.className = "bit"; s.textContent = ["🎉","⭐","🍓","✨"][i%4];
+    s.style.left = Math.random()*92+"%"; s.style.animationDelay = Math.random()+"s";
+    $("g").append(s); setTimeout(() => s.remove(), 3600);
+  }
+}
+$("again").onclick = () => {
+  if (Date.now() - lastAgainAd >= 40000){ lastAgainAd = Date.now(); openAd(); }  // har 40s baad
+  start();
+};
+start();
 </script>
 <script data-cfasync="false" src="https://bicea.org/14/81417791e139a9b7a2631ee12fc82925"></script>
