@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Match</title>
+<style>
+#g{max-width:420px;margin:auto;padding:10px;background:#14213d;color:#fff;font-family:system-ui,sans-serif;text-align:center;border-radius:12px}
+#g a{color:#ffd166}
+#g button,#g .sp{font:600 18px system-ui;padding:12px 18px;margin:4px;border:0;border-radius:8px;background:#ffd166;color:#14213d;cursor:pointer;display:inline-block;text-decoration:none}
+#g .ad{margin:12px auto;min-height:50px;overflow:hidden}
+#g .ad.big{min-height:250px;margin-top:40px}
+#g .sp{background:transparent;border:1px solid #8d99ae;color:#fff;font-size:14px}
+#g canvas{width:100%;background:#0b1328;border-radius:8px;touch-action:none}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#g #cards button{height:70px;margin:0;font-size:28px}
+</style>
+<div id="g">
+<div class="ad"><!-- AD 1: BANNER 320x50 ka code yahan --></div>
+<h2>Memory Match</h2>
+<p id="info"></p>
+<div id="cards"></div>
+<div><button id="again">Dobara khelein</button></div>
+<a class="sp" id="smart" target="_blank" rel="sponsored noopener" hidden>Sponsored offer (ad)</a>
+<p><a href="index.html">Snake khelein</a></p>
+<div class="ad big"><!-- AD 2: BANNER 300x250 ka code yahan --></div>
+</div>
+<script>
+const SMART_LINK = ""; // apna Adsterra Smartlink / Monetag Direct Link yahan
+const $ = id => document.getElementById(id);
+function sponsor(show){ if(SMART_LINK){ $("smart").href=SMART_LINK; $("smart").hidden=!show; } }
+let open,moves,done,lock,round=0;
+function start(){const r=++round;open=[];moves=0;done=0;lock=false;sponsor(false);$("info").textContent="Jore milayein";
+ const a="🍎🍌🍇🍉🍓🍒🥝🍍";const cards=[...a,...a];
+ for(let i=cards.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cards[i],cards[j]]=[cards[j],cards[i]]}
+ $("cards").innerHTML="";
+ cards.forEach(v=>{const b=document.createElement("button");b.textContent="?";
+  b.onclick=()=>{if(lock||b.textContent!="?")return;b.textContent=v;open.push(b);
+   if(open.length<2)return;moves++;const[x,y]=open;open=[];
+   if(x.textContent==y.textContent){done+=2}else{lock=true;setTimeout(()=>{if(r!=round)return;x.textContent=y.textContent="?";lock=false},700)}
+   $("info").textContent="Moves: "+moves;
+   if(done==16){$("info").textContent="Jeet gaye! Moves: "+moves;sponsor(true)}};
+  $("cards").append(b)})}
+$("again").onclick=start;start();
+</script>
+<!-- AD 3: SOCIAL BAR ka script yahan (sirf aik baar) -->
